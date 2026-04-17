@@ -13,6 +13,7 @@
   <script src="https://unpkg.com/@studio-freight/lenis@1.0.35/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
 
   <style>
@@ -232,6 +233,448 @@
     </div>
   </div>
 
+  <!-- Sticky Wrapper for Folds 2 and 3 -->
+  <div id="folds-wrapper" style="position: relative;">
+    <!-- Shared Sticky Backgrounds for Fold 2 & Fold 3 -->
+    <div style="position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; z-index: 0; pointer-events: none;">
+      <!-- ThreeJS Space Background replacing the solid black -->
+      <canvas id="space-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;"></canvas>
+
+      <!-- Background Floating Ball Container -->
+      <div id="features-bg-container" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: -1;">
+        <div id="features-ball-wrap" style="width: 100%; max-width: 650px; opacity: 0; transform: scale(0.9) translateY(50px);">
+          <!-- Fading the edges out nicely to isolate the ball from any background artifacts -->
+          <img id="features-ball" src="assets/images/bola_neon.png" alt="Neon Ball" style="width: 100%; object-fit: contain; filter: saturate(1.8) contrast(1.2) drop-shadow(0 0 100px rgba(150, 0, 255, 0.5)); mix-blend-mode: screen; -webkit-mask-image: radial-gradient(circle at center, black 48%, transparent 68%); mask-image: radial-gradient(circle at center, black 48%, transparent 68%); pointer-events: auto;" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Second Fold: Features Bento Grid -->
+    <section id="features" style="min-height: 100vh; padding: 6rem 2rem; position: relative; z-index: 20; background: transparent;">
+      <div class="max-w-7xl mx-auto" style="position: relative; z-index: 10;">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-xs" style="color: #ff4500; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 1rem;" id="features-badge-top">Nightfall Edition</span>
+          <h2 class="text-4xl sm:text-5xl tracking-tight" style="font-family: 'Space Grotesk', sans-serif; font-weight: 300; letter-spacing: -0.03em; line-height: 1.1;" id="features-title-top">
+            The Neon <span style="font-weight: 600; color: #ff4500;">Shift</span>
+          </h2>
+        </div>
+        <div class="text-xs sm:text-sm max-w-sm" style="color: rgba(232,230,227,0.5); font-weight: 300; line-height: 1.6;" id="features-desc-top">
+          A curated selection of tactile advancements built for players who demand the best visually and competitively under the night sky.
+        </div>
+      </div>
+
+      <!-- Bento Grid (Reverted exact visual structure to match the photo, customized the text) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6 auto-rows-[300px]" id="features-grid">
+        
+        <!-- Item 1: Luminous Core -->
+        <div class="gallery-item group lg:col-span-4 md:col-span-2 relative overflow-hidden bg-white/[0.05] border border-white/[0.06] backdrop-blur-xl hover:border-[#ff4500]/30 transition-all duration-500">
+          <div class="absolute inset-0 bg-gradient-to-br from-[#ff4500]/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          </div>
+          <div class="absolute inset-0 flex items-center justify-center overflow-hidden pointer-events-none">
+            <div class="relative w-48 h-48 rounded-full group-hover:scale-110 transition-transform duration-700" style="background: radial-gradient(circle at 35% 35%, #9b4dff, #5b10ff); box-shadow: 0 0 60px rgba(138, 43, 226, 0.4), inset -10px -10px 30px rgba(0,0,0,0.6);">
+              <!-- Wavy line -->
+              <svg class="absolute inset-0 w-full h-full opacity-50 mix-blend-overlay" viewBox="0 0 100 100">
+                <path d="M 15 50 Q 35 30 50 50 T 85 50" fill="transparent" stroke="rgba(255,255,255,0.9)" stroke-width="1" />
+              </svg>
+              <!-- Highlight reflection -->
+              <div class="absolute top-6 left-8 w-12 h-8 bg-white/30 rounded-full blur-md transform rotate-[-30deg]"></div>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[var(--bg)] to-transparent pointer-events-none z-10">
+            <div class="flex justify-between items-end">
+              <div>
+                <h3 class="font-['Space_Grotesk'] text-2xl font-medium tracking-tight mb-1">Luminous Core</h3>
+                <p class="text-xs text-white/40 uppercase tracking-widest font-medium">UV Reactive Material</p>
+              </div>
+              <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-[#ff4500] group-hover:border-[#ff4500] group-hover:text-black transition-all duration-300">
+                <iconify-icon icon="solar:arrow-right-up-linear" width="20"></iconify-icon>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Item 2: Aero-Balance -->
+        <div class="gallery-item group lg:col-span-2 md:col-span-1 relative overflow-hidden bg-white/[0.05] border border-white/[0.06] backdrop-blur-xl hover:border-[#ff4500]/30 transition-all duration-500">
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="relative w-36 h-36 rounded-full border border-[#ff4500] group-hover:scale-110 transition-transform duration-700 flex items-center justify-center">
+              <!-- Inner circle -->
+              <div class="absolute w-20 h-20 rounded-full border border-white/10"></div>
+              <!-- Crosshairs -->
+              <div class="absolute w-full h-[1px] bg-white/10"></div>
+              <div class="absolute w-[1px] h-full bg-white/10"></div>
+              <div class="absolute w-1/2 h-[1px] bg-white/5 rotate-45"></div>
+              <div class="absolute w-[1px] h-1/2 bg-white/5 rotate-45"></div>
+              <!-- Center dots -->
+              <div class="w-2.5 h-2.5 bg-[#ff4500] rounded-full z-10 shadow-[0_0_15px_#ff4500]"></div>
+              <div class="absolute w-2 h-2 bg-white/40 rounded-full blur-[2px] transform translate-y-2"></div>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 pointer-events-none z-10">
+            <h3 class="font-['Space_Grotesk'] text-xl font-medium tracking-tight mb-1">Aero-Balance</h3>
+            <p class="text-xs text-white/40 uppercase tracking-widest font-medium">Perfect Weight</p>
+          </div>
+        </div>
+
+        <!-- Item 3: Tactile Grip -->
+        <div class="gallery-item group lg:col-span-2 md:col-span-1 relative overflow-hidden bg-white/[0.05] border border-white/[0.06] backdrop-blur-xl hover:border-[#ff4500]/30 transition-all duration-500">
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="grid grid-cols-4 gap-2.5 group-hover:scale-110 transition-transform duration-700">
+              <!-- Row 1 -->
+              <div class="w-8 h-8 rounded-md bg-white/5 border border-white/10"></div>
+              <div class="w-8 h-8 rounded-md bg-white/5 border border-white/10"></div>
+              <div class="w-8 h-8 rounded-md bg-white/5 border border-white/10"></div>
+              <div class="w-8 h-8 rounded-md bg-white/5 border border-white/10"></div>
+              <!-- Row 2 -->
+              <div class="w-8 h-8 rounded-md bg-white/5 border border-white/10"></div>
+              <div class="w-8 h-8 rounded-md bg-[#ff4500] shadow-[0_0_15px_rgba(255,69,0,0.5)] border border-[#ff4500]/50 relative overflow-hidden"><div class="absolute inset-0 bg-white/20 mix-blend-overlay"></div></div>
+              <div class="w-8 h-8 rounded-md bg-white/5 border border-white/10"></div>
+              <div class="w-8 h-8 rounded-md bg-white/5 border border-white/10"></div>
+              <!-- Row 3 -->
+              <div class="w-8 h-8 rounded-md bg-white/5 border border-white/10"></div>
+              <div class="w-8 h-8 rounded-md bg-white/5 border border-white/10"></div>
+              <div class="w-8 h-8 rounded-md bg-white/5 border border-white/10"></div>
+              <div class="w-8 h-8 rounded-md bg-white/5 border border-white/10"></div>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 pointer-events-none z-10">
+            <h3 class="font-['Space_Grotesk'] text-xl font-medium tracking-tight mb-1">Tactile Grip</h3>
+            <p class="text-xs text-white/40 uppercase tracking-widest font-medium">Micro-texture</p>
+          </div>
+        </div>
+
+        <!-- Item 4: Durability -->
+        <div class="gallery-item group lg:col-span-2 md:col-span-1 relative overflow-hidden bg-white/[0.05] border border-white/[0.06] backdrop-blur-xl hover:border-[#ff4500]/30 transition-all duration-500">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white/5 via-transparent to-transparent group-hover:from-[#ff4500]/10 transition-colors duration-500"></div>
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="relative flex items-center justify-center group-hover:scale-110 transition-transform duration-700">
+              <div class="absolute w-24 h-24 rounded-full border border-white/10"></div>
+              <div class="absolute w-16 h-16 rounded-full border border-white/20"></div>
+              <div class="absolute w-8 h-8 rounded-full border border-white/30"></div>
+              <div class="w-1.5 h-1.5 rounded-full bg-white/50"></div>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 pointer-events-none z-10">
+            <h3 class="font-['Space_Grotesk'] text-xl font-medium tracking-tight mb-1">Durability</h3>
+            <p class="text-xs text-white/40 uppercase tracking-widest font-medium">All-weather</p>
+          </div>
+        </div>
+
+        <!-- Item 5: Night Play -->
+        <div class="gallery-item group lg:col-span-2 md:col-span-1 relative overflow-hidden bg-white/[0.02] border border-white/[0.06] hover:border-[#ff4500]/30 transition-all duration-500">
+          <div class="absolute inset-0 flex items-center justify-center gap-2.5 group-hover:gap-3 transition-all duration-500 pointer-events-none items-end pb-24">
+            <div class="w-4 h-12 bg-white/10 rounded-sm hover:-translate-y-1 transition-transform"></div>
+            <div class="w-4 h-20 bg-white/20 rounded-sm hover:-translate-y-1 transition-transform"></div>
+            <div class="w-4 h-32 bg-[#ff4500] rounded-sm shadow-[0_0_15px_rgba(255,69,0,0.5)] border border-[#ff4500]/50 relative overflow-hidden hover:-translate-y-1 transition-transform"><div class="absolute inset-0 bg-white/20 mix-blend-overlay"></div></div>
+            <div class="w-4 h-20 bg-white/20 rounded-sm hover:-translate-y-1 transition-transform"></div>
+            <div class="w-4 h-12 bg-white/10 rounded-sm hover:-translate-y-1 transition-transform"></div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 pointer-events-none z-10">
+            <h3 class="font-['Space_Grotesk'] text-xl font-medium tracking-tight mb-1">Night Play</h3>
+            <p class="text-xs text-white/40 uppercase tracking-widest font-medium">Max Visibility</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Third Fold: Accessories (Seamless transition from Features) -->
+  <section id="accessories" style="min-height: 100vh; position: relative; z-index: 20; padding: 6rem 2rem; background: transparent;">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row" style="min-height: 80vh; align-items: center;">
+      <!-- Left half is empty so the ball can be displayed perfectly seamlessly -->
+      <div class="w-full md:w-1/2 hidden md:block"></div>
+      
+      <!-- Right half contains the new accessory cards -->
+      <div class="w-full md:w-1/2 flex flex-col gap-6" id="accessories-cards" style="padding-top: 5rem;">
+        
+        <div class="mb-4">
+          <span class="text-xs" style="color: #ff4500; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 1rem;">Court Arsenal</span>
+          <h2 class="text-4xl sm:text-5xl tracking-tight" style="font-family: 'Space Grotesk', sans-serif; font-weight: 300; letter-spacing: -0.03em; line-height: 1.1;">
+            Nightfall <span style="font-weight: 600; color: #ff4500;">Essentials</span>
+          </h2>
+        </div>
+
+        <!-- Card 1: Bomba -->
+        <div class="acc-card group relative p-6 sm:p-6 bg-white/[0.03] border border-white/[0.06] backdrop-blur-xl hover:border-[#ff4500]/30 transition-all duration-500 overflow-hidden flex items-center justify-between gap-4">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#ff4500]/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          
+          <div class="flex-1 relative z-10">
+            <span class="text-xs text-[#ff4500] uppercase tracking-widest font-medium mb-3 block">01</span>
+            <h3 class="font-['Space_Grotesk'] text-xl font-medium tracking-tight mb-2">Atmospheric Pressurizer</h3>
+            <p class="text-xs text-white/50 leading-relaxed max-w-[280px] font-light">Keep the core pristine. Precision micro-pump designed strictly for the Nightfall Edition's pneumatic requirements and perfect bounce.</p>
+          </div>
+
+          <div class="relative z-10 w-28 h-32 flex-shrink-0 flex items-center justify-center pointer-events-none">
+            <svg viewBox="0 0 100 140" class="w-full h-full drop-shadow-[0_0_15px_rgba(79,172,254,0.3)] group-hover:drop-shadow-[0_0_20px_rgba(79,172,254,0.6)] transition-all duration-500 group-hover:scale-105">
+              <!-- Hose -->
+              <path d="M 30,110 C 10,120 10,140 30,140 C 50,140 50,120 40,110" fill="none" stroke="#2a2a36" stroke-width="8" stroke-linecap="round" />
+              <path d="M 60,110 C 80,120 80,140 60,140 C 40,140 40,120 50,110" fill="none" stroke="#2a2a36" stroke-width="8" stroke-linecap="round" />
+              <!-- Body -->
+              <rect x="25" y="40" width="50" height="70" rx="6" fill="#1a1a24" stroke="#4facfe" stroke-width="1.5" />
+              <!-- Top Mechanism -->
+              <rect x="35" y="32" width="30" height="16" rx="4" fill="#8892b0" fill-opacity="0.5" />
+              <rect x="46" y="10" width="8" height="24" rx="2" fill="#c1c9d6" />
+              <!-- Connection/Pin -->
+              <circle cx="25" cy="100" r="3" fill="#c1c9d6" />
+              <line x1="25" y1="90" x2="25" y2="100" stroke="#c1c9d6" stroke-width="2" />
+              <!-- Gauge -->
+              <circle cx="50" cy="65" r="14" fill="#0d0d14" stroke="#2a2a36" stroke-width="2" />
+              <circle cx="50" cy="65" r="10" fill="none" stroke="#4facfe" stroke-width="0.5" />
+              <line x1="50" y1="65" x2="56" y2="59" stroke="#00f2fe" stroke-width="2" stroke-linecap="round" />
+              <circle cx="50" cy="65" r="2" fill="#00f2fe" />
+              <!-- Dots -->
+              <circle cx="68" cy="48" r="1.5" fill="#4facfe" />
+              <circle cx="70" cy="55" r="2" fill="#4facfe" />
+              <rect x="28" y="102" width="44" height="6" fill="#3a3a4c" fill-opacity="0.4" rx="2" />
+            </svg>
+          </div>
+
+          <div class="relative z-10 w-10 h-10 rounded-full border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#ff4500] group-hover:border-[#ff4500] group-hover:text-black transition-all duration-300 cursor-pointer">
+            <iconify-icon icon="solar:round-alt-arrow-right-linear" width="20"></iconify-icon>
+          </div>
+        </div>
+
+        <!-- Card 2: Rede -->
+        <div class="acc-card group relative p-6 sm:p-6 bg-white/[0.03] border border-white/[0.06] backdrop-blur-xl hover:border-[#ff4500]/30 transition-all duration-500 overflow-hidden flex items-center justify-between gap-4">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#ff4500]/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          
+          <div class="flex-1 relative z-10">
+            <span class="text-xs text-[#ff4500] uppercase tracking-widest font-medium mb-3 block">02</span>
+            <h3 class="font-['Space_Grotesk'] text-xl font-medium tracking-tight mb-2">Quantum Containment Mesh</h3>
+            <p class="text-xs text-white/50 leading-relaxed max-w-[280px] font-light">Engineered carrying mesh that protects the tactile micro-texture while displaying the ball's neon glow even in transit.</p>
+          </div>
+
+          <div class="relative z-10 w-28 h-32 flex-shrink-0 flex items-center justify-center pointer-events-none">
+            <svg viewBox="0 0 100 140" class="w-full h-full drop-shadow-[0_0_15px_rgba(0,242,254,0.3)] group-hover:drop-shadow-[0_0_20px_rgba(0,242,254,0.6)] transition-all duration-500 group-hover:scale-105">
+              <!-- Glowing Ball Background -->
+              <circle cx="50" cy="85" r="26" fill="#1a0b2e" stroke="#8a2be2" stroke-width="1.5" class="drop-shadow-[0_0_10px_rgba(138,43,226,0.5)]" />
+              <!-- Ball Geometric Lines (Hexagons) -->
+              <path d="M 50,65 L 62,72 L 62,85 L 50,92 L 38,85 L 38,72 Z" fill="none" stroke="#8a2be2" stroke-width="0.5" stroke-opacity="0.7" />
+              <path d="M 50,92 L 50,110 M 38,85 L 28,95 M 62,85 L 72,95 M 38,72 L 28,62 M 62,72 L 72,62 M 50,65 L 50,59" fill="none" stroke="#8a2be2" stroke-width="0.5" stroke-opacity="0.7" />
+              <!-- Mesh Outline -->
+              <path d="M 50,16 C 10,50 -5,100 50,126 C 105,100 90,50 50,16" fill="none" stroke="#00f2fe" stroke-width="1.5" />
+              <!-- Mesh Grid Vertical-ish Lines -->
+              <path d="M 50,16 C 30,50 15,100 35,123" fill="none" stroke="#00f2fe" stroke-width="1" />
+              <path d="M 50,16 C 40,50 35,100 45,125" fill="none" stroke="#00f2fe" stroke-width="1" />
+              <path d="M 50,16 C 50,50 50,100 50,126" fill="none" stroke="#00f2fe" stroke-width="1" />
+              <path d="M 50,16 C 60,50 65,100 55,125" fill="none" stroke="#00f2fe" stroke-width="1" />
+              <path d="M 50,16 C 70,50 85,100 65,123" fill="none" stroke="#00f2fe" stroke-width="1" />
+              <!-- Mesh Grid Horizontal Curves -->
+              <path d="M 28,45 Q 50,35 72,45" fill="none" stroke="#00f2fe" stroke-width="1" />
+              <path d="M 14,65 Q 50,55 86,65" fill="none" stroke="#00f2fe" stroke-width="1" />
+              <path d="M 6,85 Q 50,75 94,85" fill="none" stroke="#00f2fe" stroke-width="1" />
+              <path d="M 12,105 Q 50,95 88,105" fill="none" stroke="#00f2fe" stroke-width="1" />
+              <path d="M 25,120 Q 50,112 75,120" fill="none" stroke="#00f2fe" stroke-width="1" />
+              <!-- Top Node -->
+              <line x1="50" y1="2" x2="50" y2="16" stroke="#00f2fe" stroke-width="1.5" />
+              <circle cx="50" cy="16" r="2.5" fill="#00f2fe" />
+              <!-- Bottom Node -->
+              <ellipse cx="50" cy="126" rx="8" ry="3" fill="#00f2fe" fill-opacity="0.8" />
+            </svg>
+          </div>
+
+          <div class="relative z-10 w-10 h-10 rounded-full border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#ff4500] group-hover:border-[#ff4500] group-hover:text-black transition-all duration-300 cursor-pointer">
+            <iconify-icon icon="solar:round-alt-arrow-right-linear" width="20"></iconify-icon>
+          </div>
+        </div>
+
+        <!-- Card 3: Cadeira -->
+        <div class="acc-card group relative p-6 sm:p-6 bg-white/[0.03] border border-white/[0.06] backdrop-blur-xl hover:border-[#ff4500]/30 transition-all duration-500 overflow-hidden flex items-center justify-between gap-4">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#ff4500]/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          
+          <div class="flex-1 relative z-10">
+            <span class="text-xs text-[#ff4500] uppercase tracking-widest font-medium mb-3 block">03</span>
+            <h3 class="font-['Space_Grotesk'] text-xl font-medium tracking-tight mb-2">Spectator Command Seats</h3>
+            <p class="text-xs text-white/50 leading-relaxed max-w-[280px] font-light">Court-side luxury. Aerodynamic beach spectator chairs providing ultimate comfort while you direct the flow of the game.</p>
+          </div>
+
+          <div class="relative z-10 w-28 h-32 flex-shrink-0 flex items-center justify-center pointer-events-none">
+            <svg viewBox="0 0 100 140" class="w-full h-full drop-shadow-[0_0_15px_rgba(255,69,0,0.3)] group-hover:drop-shadow-[0_0_20px_rgba(255,69,0,0.6)] transition-all duration-500 group-hover:scale-105">
+              <!-- Back Poles -->
+              <line x1="33" y1="120" x2="33" y2="45" stroke="#a3a379" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="67" y1="120" x2="67" y2="45" stroke="#a3a379" stroke-width="2.5" stroke-linecap="round" />
+              <!-- Front legs / Armrest props -->
+              <line x1="25" y1="120" x2="25" y2="85" stroke="#878665" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="75" y1="120" x2="75" y2="85" stroke="#878665" stroke-width="2.5" stroke-linecap="round" />
+              <!-- Arm Rests -->
+              <line x1="20" y1="85" x2="38" y2="85" stroke="#baba9a" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="80" y1="85" x2="62" y2="85" stroke="#baba9a" stroke-width="2.5" stroke-linecap="round" />
+              
+              <!-- Backrest Strips -->
+              <path d="M 31,78 L 59,68" stroke="#d94b18" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M 33,68 L 61,58" stroke="#e8531e" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M 35,58 L 63,48" stroke="#f65e25" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M 37,48 L 65,38" stroke="#ff6f38" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M 39,38 L 67,28" stroke="#ff824d" stroke-width="4.5" stroke-linecap="round" />
+
+              <!-- Seat Strips Horizontal -->
+              <line x1="28" y1="100" x2="72" y2="100" stroke="#f65e25" stroke-width="5" stroke-linecap="round" />
+              <line x1="27" y1="108" x2="73" y2="108" stroke="#d94b18" stroke-width="5" stroke-linecap="round" />
+              <line x1="26" y1="116" x2="74" y2="116" stroke="#bd3e13" stroke-width="5" stroke-linecap="round" />
+
+              <ellipse cx="50" cy="125" rx="30" ry="4" fill="#000000" fill-opacity="0.4" />
+            </svg>
+          </div>
+
+          <div class="relative z-10 w-10 h-10 rounded-full border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#ff4500] group-hover:border-[#ff4500] group-hover:text-black transition-all duration-300 cursor-pointer">
+            <iconify-icon icon="solar:round-alt-arrow-right-linear" width="20"></iconify-icon>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Fourth Fold: Testimonials -->
+  <section id="testimonials" style="min-height: 100vh; position: relative; z-index: 20; padding: 6rem 2rem; border-top: 1px solid rgba(255,255,255,0.04); background: transparent;">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row" style="min-height: 80vh; align-items: center;">
+      <div class="w-full md:w-1/2 hidden md:block"></div>
+      <div class="w-full md:w-1/2 flex flex-col gap-6" id="testimonials-content" style="padding-top: 5rem;">
+        <div class="mb-8">
+          <span class="text-xs" style="color: #ff4500; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;">Client Voices</span>
+          <h2 class="text-3xl sm:text-4xl mt-4 font-['Space_Grotesk'] tracking-tight">Trusted by <span class="font-semibold text-white">Elite Athletes</span></h2>
+        </div>
+        <div class="grid grid-cols-1 gap-6">
+          <div class="p-8 bg-gradient-to-b from-white/[0.03] to-transparent border border-white/[0.06] hover:border-white/10 transition-colors duration-300 backdrop-blur-md">
+            <div class="flex gap-1 mb-6 text-[#ff4500]">
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+            </div>
+            <p class="text-sm leading-relaxed text-white/70 mb-8 font-light">
+              "The ball exceeded all expectations. The control and touch during night sessions are surreal, the neon visibility is flawless without compromising grip."
+            </p>
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-xs font-bold font-['Space_Grotesk'] text-[#ff4500]">PR</div>
+              <div>
+                <div class="text-sm font-medium text-white">Pedro Ribeiro</div>
+                <div class="text-xs text-white/40">Professional Player</div>
+              </div>
+            </div>
+          </div>
+          <div class="p-8 bg-gradient-to-b from-white/[0.03] to-transparent border border-white/[0.06] hover:border-white/10 transition-colors duration-300 backdrop-blur-md">
+            <div class="flex gap-1 mb-6 text-[#ff4500]">
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+              <iconify-icon icon="solar:star-bold" width="16"></iconify-icon>
+            </div>
+            <p class="text-sm leading-relaxed text-white/70 mb-8 font-light">
+              "Training at 10 PM without worrying about losing the ball changed our routine. It has the perfect weight with a brilliant neon innovation."
+            </p>
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-xs font-bold font-['Space_Grotesk'] text-[#ff4500]">LA</div>
+              <div>
+                <div class="text-sm font-medium text-white">Lucas Almeida</div>
+                <div class="text-xs text-white/40">Content Creator</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fifth Fold: Pricing -->
+  <section id="pricing" style="min-height: 100vh; position: relative; z-index: 20; padding: 6rem 2rem; background: transparent;">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row" style="min-height: 80vh; align-items: center;">
+      <div class="w-full md:w-1/2 hidden md:block"></div>
+      <div class="w-full md:w-1/2 flex flex-col gap-6" id="pricing-content" style="padding-top: 5rem;">
+        <div class="mb-8">
+          <span class="text-xs" style="color: #ff4500; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;">Pricing Models</span>
+          <h2 class="text-3xl sm:text-4xl mt-4 font-['Space_Grotesk'] tracking-tight">Acquire the <span class="font-semibold text-white">Nightfall</span></h2>
+          <p class="text-sm text-white/40 mt-4 max-w-sm font-light">Secure checkout. Flexible payment plans available with up to 10% OFF via crypto.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+          <div class="p-8 bg-white/[0.03] border border-white/[0.06] backdrop-blur-xl relative group hover:border-white/20 transition-all duration-300">
+            <h3 class="font-['Space_Grotesk'] text-xl font-medium text-white mb-2">Base Core</h3>
+            <div class="text-xs text-white/40 mb-6 uppercase tracking-wider font-medium">Essential Equipment</div>
+            <div class="flex items-baseline gap-1 mb-8">
+              <span class="text-2xl font-semibold tracking-tight text-[#ff4500]">$ 129</span>
+            </div>
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-center gap-3 text-xs text-white/70 font-light"><iconify-icon class="text-[#ff4500]" icon="solar:check-circle-linear"></iconify-icon> Nightfall Edition Ball</li>
+              <li class="flex items-center gap-3 text-xs text-white/70 font-light"><iconify-icon class="text-[#ff4500]" icon="solar:check-circle-linear"></iconify-icon> Premium Synthetic Texture</li>
+              <li class="flex items-center gap-3 text-xs text-white/30 font-light line-through"><iconify-icon icon="solar:close-circle-linear"></iconify-icon> Full Court Arsenal Included</li>
+            </ul>
+            <a class="block w-full py-3 px-4 text-center text-xs font-bold uppercase tracking-widest border border-white/10 hover:bg-white/5 transition-colors text-white" href="#!">Check Availability</a>
+          </div>
+
+          <div class="p-8 bg-[#0f0f10]/80 backdrop-blur-xl border border-[#ff4500]/30 relative shadow-[0_0_30px_rgba(255,69,0,0.15)] transform md:-translate-y-2">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#ff4500] text-black text-[10px] font-bold uppercase tracking-widest py-1 px-3 rounded-full">Pro Kit</div>
+            <h3 class="font-['Space_Grotesk'] text-xl font-medium text-white mb-2">Arsenal</h3>
+            <div class="text-xs text-white/40 mb-6 uppercase tracking-wider font-medium">Comprehensive Experience</div>
+            <div class="flex items-baseline gap-1 mb-8">
+              <span class="text-2xl font-semibold tracking-tight text-[#ff4500]">$ 199</span>
+            </div>
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-center gap-3 text-xs text-white/70 font-light"><iconify-icon class="text-[#ff4500]" icon="solar:check-circle-linear"></iconify-icon> Nightfall Edition Ball</li>
+              <li class="flex items-center gap-3 text-xs text-white/70 font-light"><iconify-icon class="text-[#ff4500]" icon="solar:check-circle-linear"></iconify-icon> Atmospheric Pressurizer</li>
+              <li class="flex items-center gap-3 text-xs text-white/70 font-light"><iconify-icon class="text-[#ff4500]" icon="solar:check-circle-linear"></iconify-icon> Containment Mesh</li>
+            </ul>
+            <a class="block w-full py-3 px-4 text-center text-xs font-bold uppercase tracking-widest bg-[#ff4500] text-black hover:bg-[#ff6633] transition-colors" href="#contact">Buy Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sixth Fold: Contact -->
+  <section id="contact" style="min-height: 100vh; position: relative; z-index: 20; padding: 6rem 2rem; background: transparent; display: flex; align-items: center; justify-content: center;">
+    <div class="max-w-3xl w-full mx-auto backdrop-blur-[2px] rounded-lg p-6 sm:p-12" id="contact-wrapper">
+      <div class="text-center mb-12">
+        <span class="text-xs" style="color: #ff4500; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;">The Sun Sets. The Game Rises.</span>
+        <h2 class="text-4xl sm:text-5xl md:text-6xl mt-6 font-['Space_Grotesk'] tracking-tight" style="line-height: 1.1;">
+          Do you have what it takes<br />to <span style="color: #ff4500;">shine in the dark?</span>
+        </h2>
+        <p class="text-sm text-white/50 mt-6 max-w-lg mx-auto font-light leading-relaxed">
+          Register for the 1st Nightfall Footvolley Tournament. Fill in your details below and prepare for the ultimate challenge under the stars.
+        </p>
+      </div>
+      
+      <form class="flex flex-col gap-6 w-full mt-10 p-6 sm:p-8 border border-white/[0.06] bg-black/40 shadow-2xl relative overflow-hidden text-left">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white/5 via-transparent to-transparent pointer-events-none"></div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+          <div>
+            <label class="text-[10px]" style="color: rgba(232,230,227,0.4); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; display: block; margin-bottom: 0.5rem;">Player Name</label>
+            <input onfocus="this.style.borderColor='rgba(255,69,0,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.08)'" placeholder="Enter your name..." type="text" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 1rem; color: #e8e6e3; font-family: 'Inter', sans-serif; font-size: 0.875rem; outline: none; transition: border-color 0.3s;" />
+          </div>
+          <div>
+            <label class="text-[10px]" style="color: rgba(232,230,227,0.4); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; display: block; margin-bottom: 0.5rem;">Team Name</label>
+            <input onfocus="this.style.borderColor='rgba(255,69,0,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.08)'" placeholder="Enter team name..." type="text" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 1rem; color: #e8e6e3; font-family: 'Inter', sans-serif; font-size: 0.875rem; outline: none; transition: border-color 0.3s;" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+          <div>
+            <label class="text-[10px]" style="color: rgba(232,230,227,0.4); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; display: block; margin-bottom: 0.5rem;">Phone / WhatsApp</label>
+            <input onfocus="this.style.borderColor='rgba(255,69,0,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.08)'" placeholder="+1 (555) 000-0000" type="tel" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 1rem; color: #e8e6e3; font-family: 'Inter', sans-serif; font-size: 0.875rem; outline: none; transition: border-color 0.3s;" />
+          </div>
+          <div>
+            <label class="text-[10px]" style="color: rgba(232,230,227,0.4); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; display: block; margin-bottom: 0.5rem;">Contact Email</label>
+            <input onfocus="this.style.borderColor='rgba(255,69,0,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.08)'" placeholder="athlete@domain.com" type="email" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 1rem; color: #e8e6e3; font-family: 'Inter', sans-serif; font-size: 0.875rem; outline: none; transition: border-color 0.3s;" />
+          </div>
+        </div>
+
+        <div class="relative z-10">
+          <label class="text-[10px]" style="color: rgba(232,230,227,0.4); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; display: block; margin-bottom: 0.5rem;">Skill Level / Category</label>
+          <textarea onfocus="this.style.borderColor='rgba(255,69,0,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.08)'" placeholder="e.g., Mixed C, Series B, Open..." rows="2" style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 1rem; color: #e8e6e3; font-family: 'Inter', sans-serif; font-size: 0.875rem; outline: none; transition: border-color 0.3s; resize: none;"></textarea>
+        </div>
+
+        <button type="button" class="relative z-10 hover:scale-[1.02] active:scale-95" style="background: #ff4500; color: #0a0a0b; padding: 1.25rem 2rem; font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 1rem;">
+          SUBMIT REGISTRATION <iconify-icon icon="solar:arrow-right-linear" width="16" style="margin-left: 0.5rem;"></iconify-icon>
+        </button>
+      </form>
+    </div>
+  </section>
+</div>
+
   <!-- Setup Scroll Logic & Micro-animations -->
   <script>
     // 1: Setup Smooth Scrolling Engine (Lenis) for premium framerate
@@ -357,7 +800,7 @@
 
     // Total extracted frames
     const frameCount = 192;
-    const currentFrame = index => `assets/frames/frame_${String(index).padStart(4, '0')}.jpg`;
+    const currentFrame = index => `assets/media/frames/frame_${String(index).padStart(4, '0')}.jpg`;
 
     const images = [];
     const seq = { frame: 0 };
@@ -403,10 +846,352 @@
 
     // 5. Sound interaction placeholders (micro-interactions)
     const btn = document.getElementById('hero-cta');
-    btn.addEventListener('mouseenter', () => {
-      // Optional: simulate ready sound
-      // console.log("Hover sound prepped.");
+    if(btn) {
+      btn.addEventListener('mouseenter', () => {
+        // Optional: simulate ready sound
+      });
+    }
+
+    // 6. Features / Bento Grid Animations
+    const featuresSections = ['#features-badge-top', '#features-title-top', '#features-desc-top'];
+    
+    // Animate Header texts
+    gsap.from(featuresSections, {
+      y: 40,
+      opacity: 0,
+      stagger: 0.15,
+      duration: 1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#features',
+        start: 'top 80%', // when features section reaches 80% from top
+      }
     });
+
+    // Animate the ball entering from bottom and floating
+    gsap.to('#features-ball-wrap', {
+      opacity: 1,  // Fully bright to leverage mix-blend-mode against the space background
+      scale: 1,
+      y: 0,
+      duration: 1.5,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#features',
+        start: 'top 70%',
+      }
+    });
+
+    // Animate cards individually matching design system
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    galleryItems.forEach((item, i) => {
+      gsap.from(item, {
+        opacity: 0,
+        y: 60,
+        duration: 0.8,
+        delay: i * 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#features', // Trigger from parent explicitly to ensure it fires reliably
+          start: 'top 65%',     // High enough so it fires right after header
+          toggleActions: 'play none none none'
+        }
+      });
+    });
+
+    // Parallax effect mimicking the 3D rotating planet when user hovers
+    const foldsWrapperEl = document.getElementById('folds-wrapper');
+    const featuresBallEl = document.getElementById('features-ball');
+
+    foldsWrapperEl.addEventListener('mousemove', (e) => {
+      // Calculate normalized mouse positions (-1 to +1) relative to section
+      const rect = foldsWrapperEl.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / window.innerWidth;
+      const y = (e.clientY - rect.top) / rect.height;
+      const nX = (x - 0.5) * 2;
+      const nY = (y - 0.5) * 2;
+
+      // Float effect for the inner ball
+      gsap.to(featuresBallEl, {
+        x: nX * 30,
+        y: nY * 30,
+        rotationZ: nX * 5,
+        duration: 1.5,
+        ease: 'power2.out',
+        overwrite: 'auto'
+      });
+    });
+
+    // Accessories ScrollTrigger: Translate ball to the left
+    gsap.to('#features-ball-wrap', {
+      xPercent: -45, // Moves the ball to the left half
+      scale: 1.15,
+      scrollTrigger: {
+        trigger: '#accessories',
+        start: 'top bottom', // Start moving when Accessories comes into view
+        end: 'center center', // Finish moving when Accessories is centered
+        scrub: 1
+      }
+    });
+
+    // Accessories cards entrance animation
+    const accCards = document.querySelectorAll('.acc-card');
+    accCards.forEach((card, i) => {
+      gsap.from(card, {
+        opacity: 0,
+        x: 40,
+        duration: 0.8,
+        delay: i * 0.15 + 0.3,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#accessories',
+          start: 'top 60%', // Trigger when section is in view
+          toggleActions: 'play none none reverse'
+        }
+      });
+    });
+
+    // Testimonials GSAP
+    gsap.from('#testimonials .grid > div', {
+      opacity: 0,
+      y: 40,
+      stagger: 0.2,
+      duration: 0.8,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#testimonials',
+        start: 'top 65%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+
+    // Pricing GSAP
+    gsap.from('#pricing .grid > div', {
+      opacity: 0,
+      y: 40,
+      stagger: 0.2,
+      duration: 0.8,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#pricing',
+        start: 'top 65%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+
+    // Contact form GSAP
+    gsap.from('#contact-wrapper > *', {
+      opacity: 0,
+      y: 50,
+      stagger: 0.3,
+      duration: 1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#contact',
+        start: 'top 70%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+
+    // Center the ball during contact fold
+    gsap.fromTo('#features-ball-wrap', 
+      { xPercent: -45, scale: 1.15 },
+      {
+        xPercent: 0,
+        scale: 1,
+        immediateRender: false,
+        scrollTrigger: {
+          trigger: '#contact',
+          start: 'top bottom', // Start moving when Contact comes into view
+          end: 'center center', // Finish moving when Contact is centered
+          scrub: 1
+        }
+      }
+    );
+
+    // 7. Space Background Canvas using ThreeJS (adapted precisely from Design System)
+    const spaceCanvas = document.getElementById('space-canvas');
+    if (spaceCanvas) {
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x0a0a0b, 0.035);
+      scene.background = new THREE.Color(0x0a0a0b); // Base background
+
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.set(0, 0, 8);
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: spaceCanvas,
+        antialias: true,
+        alpha: true
+      });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.2;
+
+      // Restoring exact lighting from design system
+      const ambientLight = new THREE.AmbientLight(0x404050, 0.5);
+      scene.add(ambientLight);
+
+      const mainLight = new THREE.DirectionalLight(0xfff5ee, 2);
+      mainLight.position.set(5, 8, 5);
+      mainLight.castShadow = true;
+      scene.add(mainLight);
+
+      const accentLight = new THREE.PointLight(0xff4500, 3, 20);
+      accentLight.position.set(-3, 2, 4);
+      scene.add(accentLight);
+
+      const rimLight = new THREE.PointLight(0x3366ff, 1.5, 15);
+      rimLight.position.set(4, -2, 3);
+      scene.add(rimLight);
+
+      const fillLight = new THREE.DirectionalLight(0x8888aa, 0.8);
+      fillLight.position.set(-5, -3, -5);
+      scene.add(fillLight);
+
+      // (The Monolith Planet 3D structure is intentionally left out to place the ball image instead)
+
+      // Stars Particles
+      const particleCount = 500;
+      const particleGeo = new THREE.SphereGeometry(0.015, 4, 4);
+      const particleMat = new THREE.MeshBasicMaterial({ color: 0x555566 });
+      const instancedParticles = new THREE.InstancedMesh(particleGeo, particleMat, particleCount);
+
+      const dummy = new THREE.Object3D();
+      const particleData = [];
+
+      for (let i = 0; i < particleCount; i++) {
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        const r = 5 + Math.random() * 20;
+        const x = r * Math.sin(phi) * Math.cos(theta);
+        const y = r * Math.sin(phi) * Math.sin(theta);
+        const z = r * Math.cos(phi);
+
+        dummy.position.set(x, y, z);
+        const s = 0.5 + Math.random() * 2;
+        dummy.scale.set(s, s, s);
+        dummy.updateMatrix();
+        instancedParticles.setMatrixAt(i, dummy.matrix);
+
+        particleData.push({ x, y, z, speed: 0.0005 + Math.random() * 0.001, offset: Math.random() * Math.PI * 2 });
+      }
+      scene.add(instancedParticles);
+
+      // Debris
+      const debrisCount = 60;
+      const debrisGeo = new THREE.BoxGeometry(0.08, 0.08, 0.08);
+      const debrisMat = new THREE.MeshStandardMaterial({ color: 0x333344, metalness: 0.8, roughness: 0.3 });
+      const instancedDebris = new THREE.InstancedMesh(debrisGeo, debrisMat, debrisCount);
+      const debrisData = [];
+
+      for (let i = 0; i < debrisCount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 4 + Math.random() * 8;
+        const x = Math.cos(angle) * dist;
+        const y = (Math.random() - 0.5) * 10;
+        const z = Math.sin(angle) * dist;
+
+        dummy.position.set(x, y, z);
+        dummy.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+        const s = 0.3 + Math.random() * 1.5;
+        dummy.scale.set(s, s, s * 2);
+        dummy.updateMatrix();
+        instancedDebris.setMatrixAt(i, dummy.matrix);
+
+        debrisData.push({ x, y, z, rotSpeed: 0.001 + Math.random() * 0.003, angle: Math.random() * Math.PI * 2 });
+      }
+      scene.add(instancedDebris);
+
+      // GridHelper Restored exactly as design system
+      const gridHelper = new THREE.GridHelper(40, 40, 0x222233, 0x151520);
+      gridHelper.position.y = -4;
+      scene.add(gridHelper);
+
+      let spaceMouseX = 0;
+      let spaceMouseY = 0;
+      let targetMouseX = 0;
+      let targetMouseY = 0;
+
+      foldsWrapperEl.addEventListener('mousemove', (e) => {
+        const r = foldsWrapperEl.getBoundingClientRect();
+        targetMouseX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        targetMouseY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      });
+
+      // Maintain rendering state
+      let isVisible = true;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { isVisible = entry.isIntersecting; });
+      }, { threshold: 0 });
+      observer.observe(foldsWrapperEl);
+
+      const clock = new THREE.Clock();
+
+      function animateSpace() {
+        requestAnimationFrame(animateSpace);
+        if (!isVisible) return;
+
+        const time = clock.getElapsedTime();
+
+        // Parallax interpolations
+        spaceMouseX += (targetMouseX - spaceMouseX) * 0.05;
+        spaceMouseY += (targetMouseY - spaceMouseY) * 0.05;
+        
+        // Exact animations matching design system lights
+        accentLight.position.x = Math.cos(time * 0.3) * 5;
+        accentLight.position.z = Math.sin(time * 0.3) * 5;
+        accentLight.position.y = Math.sin(time * 0.5) * 2;
+
+        for (let i = 0; i < particleCount; i++) {
+          const p = particleData[i];
+          dummy.position.set(
+            p.x + Math.sin(time * p.speed * 100 + p.offset) * 0.3,
+            p.y + Math.cos(time * p.speed * 80 + p.offset) * 0.3,
+            p.z + Math.sin(time * p.speed * 60 + p.offset + 1) * 0.3
+          );
+          const s = 0.5 + Math.sin(time + p.offset) * 0.3;
+          dummy.scale.set(s, s, s);
+          dummy.updateMatrix();
+          instancedParticles.setMatrixAt(i, dummy.matrix);
+        }
+        instancedParticles.instanceMatrix.needsUpdate = true;
+
+        for (let i = 0; i < debrisCount; i++) {
+          const d = debrisData[i];
+          dummy.position.set(
+            d.x + Math.sin(time * 0.2 + d.angle) * 0.5,
+            d.y + Math.cos(time * 0.15 + d.angle) * 0.5,
+            d.z
+          );
+          dummy.rotation.set(time * d.rotSpeed * 50, time * d.rotSpeed * 30, time * d.rotSpeed * 40);
+          const s = 0.3 + Math.sin(time * 0.5 + d.angle) * 0.15;
+          dummy.scale.set(s, s, s * 2);
+          dummy.updateMatrix();
+          instancedDebris.setMatrixAt(i, dummy.matrix);
+        }
+        instancedDebris.instanceMatrix.needsUpdate = true;
+
+        // Camera parallax
+        camera.position.x = spaceMouseX * 0.5;
+        camera.position.y = -spaceMouseY * 0.3;
+        camera.lookAt(0, 0, 0);
+
+        renderer.render(scene, camera);
+      }
+      
+      renderer.render(scene, camera);
+      animateSpace();
+
+      window.addEventListener('resize', () => {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+    }
+
   </script>
 </body>
 
